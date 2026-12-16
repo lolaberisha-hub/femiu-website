@@ -46,7 +46,7 @@ h2{font-size:clamp(28px,3.6vw,40px);line-height:1.15;margin-bottom:14px}
 .sub{font-size:19px;color:#5a5068;max-width:38em}
 .features{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px}
 .card{background:#fff;border-radius:24px;padding:24px 20px;box-shadow:0 8px 24px -14px rgba(60,40,20,.35);border:1px solid #f0e2cc}
-.card .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;margin-bottom:14px;background:var(--cream)}
+.card .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;margin-bottom:14px;background:var(--cream)}.card .ic img{width:40px;height:40px;object-fit:contain}
 .card h3{font-size:19px;margin-bottom:6px}
 .card p{font-size:15.5px;color:#5a5068}
 .heart{background:var(--red);color:#fff}
@@ -62,7 +62,7 @@ h2{font-size:clamp(28px,3.6vw,40px);line-height:1.15;margin-bottom:14px}
 .safe{background:var(--cream)}
 .safe ul{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:12px 28px;margin-top:24px}
 .safe li{padding-left:34px;position:relative;font-size:17px}
-.safe li:before{content:"✓";position:absolute;left:0;top:-1px;width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;font-size:14px;display:grid;place-items:center;font-weight:800}
+.safe li:before{content:"";position:absolute;left:0;top:-1px;width:24px;height:24px;border-radius:50%;background:var(--green)}.safe li:after{content:"";position:absolute;left:9px;top:4px;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
 .faq details{background:#fff;border-radius:18px;padding:16px 20px;margin-top:12px;border:1px solid #f0e2cc}
 .faq summary{font-weight:700;cursor:pointer}
 .faq p{margin-top:8px;color:#5a5068}
@@ -82,17 +82,33 @@ footer a{color:#fff;margin-right:16px}
  .hero-img{max-width:440px;margin:0 auto}
 }
 @media(max-width:520px){.features{grid-template-columns:1fr}.badge-float{left:6px}}
+.wm{display:block;width:min(420px,80vw);height:auto;margin:0 0 6px -10px;overflow:visible}
+.wm-l{transform-box:fill-box;transform-origin:50% 100%;animation:wmdrop .9s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(.15s + var(--i)*.13s)}
+.wm-dots{transform-box:fill-box;transform-origin:50% 50%;animation:wmpop .5s cubic-bezier(.3,1.8,.5,1) both;animation-delay:1.05s}
+@keyframes wmdrop{0%{transform:translateY(-140%);opacity:0}35%{opacity:1}60%{transform:translateY(0) scale(1.12,.86)}78%{transform:translateY(-8%) scale(.96,1.04)}100%{transform:none}}
+@keyframes wmpop{0%{transform:scale(0)}100%{transform:scale(1)}}
+.brand img.wmsmall{width:auto;height:34px;border-radius:0}
+@media(prefers-reduced-motion:reduce){.wm-l,.wm-dots{animation:none}}
 </style>
 </head>
 <body>
 
 <header class="top"><div class="wrap">
-  <a class="brand" href="#"><img src="img/logo-e.jpg" alt="">FEMIU</a>
+  <a class="brand" href="#"><img src="img/logo-e.jpg" alt=""><img class="wmsmall" src="img/femiu-logo.svg" alt="FEMIU"></a>
   <nav><a href="#app">Die App</a><a href="#eltern">Für Eltern</a><a href="#sicher">Sicherheit</a><a class="keep" href="#fragen">Fragen</a></nav>
 </div></header>
 
 <div class="hero"><div class="wrap">
   <div>
+    <svg class="wm" role="img" aria-label="FEMIU" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 436 202">
+<g class="wm-l" style="--i:0"><g transform="rotate(-5 63.0 122)" fill="none" stroke="#D9653B" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><path d="M45 83 L45 161"/><path d="M45 83 L86 83"/><path d="M45 122 L78 122"/></g></g>
+<g class="wm-l" style="--i:1"><g transform="rotate(4 138.0 113)" fill="none" stroke="#E7A33E" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><path d="M119 74 L119 152"/><path d="M119 74 L162 74"/><path d="M119 113 L154 113"/><path d="M119 152 L162 152"/></g></g>
+<g class="wm-dots"><circle cx="124" cy="41" r="11" fill="#D9653B"/>
+<circle cx="154" cy="41" r="11" fill="#D9653B"/></g>
+<g class="wm-l" style="--i:2"><g transform="rotate(-3 230.0 122)" fill="none" stroke="#6E9E5A" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><path d="M195 161 L195 83 L230 130 L265 83 L265 161"/></g></g>
+<g class="wm-l" style="--i:3"><g transform="rotate(5 303.0 113)" fill="none" stroke="#3E7C8C" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><path d="M303 74 L303 152"/></g></g>
+<g class="wm-l" style="--i:4"><g transform="rotate(-4 366.0 122)" fill="none" stroke="#B4547A" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><path d="M341 83 L341 125 A25 25 0 0 0 391 125 L391 83"/></g></g>
+</svg>
     <span class="kicker">Shqip për fëmijë · 2–6 vjeç</span>
     <h1>Damit <em>Albanisch</em> zuhause weiterlebt.</h1>
     <p class="lead">FEMIU ist die Lern-App, mit der Kinder von 2 bis 6 Jahren spielerisch Albanisch entdecken – mit Wörtern, Liedern, Geschichten und der Stimme von Mama, Papa oder Oma.</p>
@@ -112,10 +128,10 @@ footer a{color:#fff;margin-right:16px}
   <h2>Spielen statt pauken.</h2>
   <p class="sub">Fünf Minuten am Tag reichen. Ihr Kind tippt, hört, spricht nach – und lernt dabei ganz nebenbei die Sprache der Familie.</p>
   <div class="features">
-    <div class="card"><div class="ic">🐄</div><h3>Wörter &amp; Bilder</h3><p>Tiere füttern, Dinge suchen, zählen und anziehen – jedes Wort klar vorgesprochen.</p></div>
-    <div class="card"><div class="ic">🎵</div><h3>Lieder &amp; Geschichten</h3><p>Kleine Filme und Lieder mit der Fee Zana machen Lust auf mehr.</p></div>
-    <div class="card"><div class="ic">🔤</div><h3>Abetare</h3><p>Alle 36 Buchstaben des albanischen Alphabets hören und mit dem Finger nachspuren.</p></div>
-    <div class="card"><div class="ic">🎙️</div><h3>Eure eigene Stimme</h3><p>Eltern sprechen Wörter selbst ein – dann hört das Kind Mama, Papa oder Oma.</p></div>
+    <div class="card"><div class="ic"><img src="img/ic-woerter.webp" alt=""></div><h3>Wörter &amp; Bilder</h3><p>Tiere füttern, Dinge suchen, zählen und anziehen – jedes Wort klar vorgesprochen.</p></div>
+    <div class="card"><div class="ic"><img src="img/ic-geschichten.webp" alt=""></div><h3>Lieder &amp; Geschichten</h3><p>Kleine Filme und Lieder mit der Fee Zana machen Lust auf mehr.</p></div>
+    <div class="card"><div class="ic"><img src="img/ic-abetare.webp" alt=""></div><h3>Abetare</h3><p>Alle 36 Buchstaben des albanischen Alphabets hören und mit dem Finger nachspuren.</p></div>
+    <div class="card"><div class="ic"><img src="img/ic-stimme.webp" alt=""></div><h3>Eure eigene Stimme</h3><p>Eltern sprechen Wörter selbst ein – dann hört das Kind Mama, Papa oder Oma.</p></div>
   </div>
 </div></section>
 
