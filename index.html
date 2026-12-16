@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FEMIU – Albanisch für Kinder von 2 bis 6</title>
+<meta name="description" content="FEMIU – Shqip për fëmijë. Die App, mit der Kinder von 2 bis 6 Jahren spielerisch Albanisch lernen. Ohne Werbung, ohne Tracking, offline.">
+<meta property="og:title" content="FEMIU – Shqip për fëmijë">
+<meta property="og:description" content="Damit Albanisch zuhause weiterlebt. Die Lern-App für Kinder von 2 bis 6 Jahren.">
+<meta property="og:image" content="https://femiu.app/img/kinder.jpg">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<style>
+:root{--red:#b8302f;--red-d:#8f2222;--cream:#f6ead8;--paper:#fbf4e9;--ink:#2d2a3e;--gold:#e6a93a;--green:#6f9a4a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:17px/1.6 ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+img{max-width:100%;display:block}
+a{color:var(--red)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header.top{position:sticky;top:0;z-index:10;background:rgba(251,244,233,.92);backdrop-filter:blur(8px);border-bottom:1px solid #ecdcc2}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:22px;letter-spacing:.5px}
+.brand img{width:40px;height:40px;border-radius:10px}
+nav a{margin-left:20px;text-decoration:none;color:var(--ink);font-size:15px}
+nav a:hover{color:var(--red)}
+.hero{background:radial-gradient(ellipse at 70% 30%,#fff6e6 0%,var(--cream) 60%);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:64px}
+.kicker{display:inline-block;background:#fff;border:2px solid var(--red);color:var(--red);border-radius:999px;padding:4px 14px;font-size:14px;font-weight:700}
+h1{font-size:clamp(34px,5.2vw,56px);line-height:1.08;margin:18px 0 14px;font-weight:800}
+h1 em{font-style:normal;color:var(--red)}
+.lead{font-size:20px;max-width:30em}
+.sq{color:#6b5d4a;font-style:italic;margin-top:6px}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px;align-items:center}
+.store{display:inline-flex;align-items:center;gap:10px;background:#111;color:#fff;border-radius:14px;padding:10px 20px;text-decoration:none;font-weight:700}
+.store small{display:block;font-weight:400;font-size:11px;opacity:.8}
+.store svg{width:26px;height:26px;fill:#fff}
+.store.soon{opacity:.9;cursor:default}
+.btn2{color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--gold)}
+.hero-img{position:relative}
+.hero-img img{border-radius:36px;box-shadow:0 30px 60px -20px rgba(120,40,30,.45);transform:rotate(2deg)}
+.badge-float{position:absolute;left:-18px;bottom:28px;background:#fff;border-radius:18px;padding:10px 14px;box-shadow:0 10px 30px -8px rgba(0,0,0,.25);font-weight:700;font-size:15px}
+.badge-float span{color:var(--red)}
+section{padding:72px 0}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.15;margin-bottom:14px}
+.sub{font-size:19px;color:#5a5068;max-width:38em}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px}
+.card{background:#fff;border-radius:24px;padding:24px 20px;box-shadow:0 8px 24px -14px rgba(60,40,20,.35);border:1px solid #f0e2cc}
+.card .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;margin-bottom:14px;background:var(--cream)}
+.card h3{font-size:19px;margin-bottom:6px}
+.card p{font-size:15.5px;color:#5a5068}
+.heart{background:var(--red);color:#fff}
+.heart .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center}
+.heart img{border-radius:30px;box-shadow:0 24px 50px -20px rgba(0,0,0,.5)}
+.heart h2{color:#fff}
+.heart p{font-size:19px;opacity:.95;margin-top:10px}
+.quote{font-size:24px;font-weight:800;margin-top:22px;color:#ffe2a6}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px;counter-reset:s}
+.step{background:var(--cream);border-radius:24px;padding:26px 22px;position:relative}
+.step:before{counter-increment:s;content:counter(s);position:absolute;top:-16px;left:20px;width:38px;height:38px;border-radius:50%;background:var(--gold);color:#fff;font-weight:800;display:grid;place-items:center}
+.step h3{margin:8px 0 6px}
+.safe{background:var(--cream)}
+.safe ul{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:12px 28px;margin-top:24px}
+.safe li{padding-left:34px;position:relative;font-size:17px}
+.safe li:before{content:"✓";position:absolute;left:0;top:-1px;width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;font-size:14px;display:grid;place-items:center;font-weight:800}
+.faq details{background:#fff;border-radius:18px;padding:16px 20px;margin-top:12px;border:1px solid #f0e2cc}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin-top:8px;color:#5a5068}
+.final{text-align:center;background:radial-gradient(ellipse at center,#fff6e6,var(--cream))}
+.final img{width:150px;margin:0 auto 18px;border-radius:30px}
+.social{display:flex;gap:12px;justify-content:center;margin-top:22px}
+.social a{background:#fff;border-radius:999px;padding:8px 16px;text-decoration:none;color:var(--ink);font-weight:700;border:1px solid #ecdcc2}
+footer{background:var(--ink);color:#d8d2e6;padding:30px 0;font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{color:#fff;margin-right:16px}
+@media(max-width:860px){
+ .hero .wrap,.heart .wrap{grid-template-columns:1fr}
+ .features{grid-template-columns:1fr 1fr}
+ .steps{grid-template-columns:1fr}
+ .safe ul{grid-template-columns:1fr}
+ nav a:not(.keep){display:none}
+ .hero-img{max-width:440px;margin:0 auto}
+}
+@media(max-width:520px){.features{grid-template-columns:1fr}.badge-float{left:6px}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="#"><img src="img/logo-e.jpg" alt="">FEMIU</a>
+  <nav><a href="#app">Die App</a><a href="#eltern">Für Eltern</a><a href="#sicher">Sicherheit</a><a class="keep" href="#fragen">Fragen</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <span class="kicker">Shqip për fëmijë · 2–6 vjeç</span>
+    <h1>Damit <em>Albanisch</em> zuhause weiterlebt.</h1>
+    <p class="lead">FEMIU ist die Lern-App, mit der Kinder von 2 bis 6 Jahren spielerisch Albanisch entdecken – mit Wörtern, Liedern, Geschichten und der Stimme von Mama, Papa oder Oma.</p>
+    <p class="sq">Mësojmë shqip duke luajtur – gjuha e zemrës.</p>
+    <div class="cta">
+      <span class="store soon"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg><span><small>Bald im</small>App Store</span></span>
+      <a class="btn2" href="#app">Was steckt drin?</a>
+    </div>
+  </div>
+  <div class="hero-img">
+    <img src="img/kinder.jpg" alt="Drei lachende Kinder in albanischer Kleidung">
+    <div class="badge-float">36 Buchstaben · <span>6 Welten</span></div>
+  </div>
+</div></div>
+
+<section id="app"><div class="wrap">
+  <h2>Spielen statt pauken.</h2>
+  <p class="sub">Fünf Minuten am Tag reichen. Ihr Kind tippt, hört, spricht nach – und lernt dabei ganz nebenbei die Sprache der Familie.</p>
+  <div class="features">
+    <div class="card"><div class="ic">🐄</div><h3>Wörter &amp; Bilder</h3><p>Tiere füttern, Dinge suchen, zählen und anziehen – jedes Wort klar vorgesprochen.</p></div>
+    <div class="card"><div class="ic">🎵</div><h3>Lieder &amp; Geschichten</h3><p>Kleine Filme und Lieder mit der Fee Zana machen Lust auf mehr.</p></div>
+    <div class="card"><div class="ic">🔤</div><h3>Abetare</h3><p>Alle 36 Buchstaben des albanischen Alphabets hören und mit dem Finger nachspuren.</p></div>
+    <div class="card"><div class="ic">🎙️</div><h3>Eure eigene Stimme</h3><p>Eltern sprechen Wörter selbst ein – dann hört das Kind Mama, Papa oder Oma.</p></div>
+  </div>
+</div></section>
+
+<section class="heart" id="eltern"><div class="wrap">
+  <img src="img/buch.jpg" alt="Kinder sitzen auf einem offenen, rot bestickten Buch">
+  <div>
+    <h2>Für Familien, in denen Albanisch die Sprache des Herzens ist.</h2>
+    <p>Unsere Kinder wachsen in Deutschland, Österreich und der Schweiz auf. Im Kindergarten sprechen sie Deutsch – und Albanisch wird oft leiser. FEMIU hilft, dass es bleibt: als Spiel, das Kinder freiwillig spielen.</p>
+    <p>Wenn Ihr Kind am Telefon zum ersten Mal „Të dua, gjyshe!“ sagt, wissen Sie, wofür es gut war.</p>
+    <p class="quote">Shqipja – gjuha e zemrës.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>So einfach geht's</h2>
+  <div class="steps">
+    <div class="step"><h3>App laden</h3><p>FEMIU aus dem App Store holen – zum Start kostenlos.</p></div>
+    <div class="step"><h3>Welt wählen</h3><p>Bauernhof, Meer, Küche, Berge, Wald oder Dorfplatz – das Kind sucht sich aus, worauf es Lust hat.</p></div>
+    <div class="step"><h3>Gemeinsam sprechen</h3><p>Wörter hören, nachsprechen, Sticker sammeln. Am schönsten zusammen mit Ihnen.</p></div>
+  </div>
+</div></section>
+
+<section class="safe" id="sicher"><div class="wrap">
+  <h2>Sicher für Kinder. Ohne Kompromisse.</h2>
+  <p class="sub">FEMIU sammelt keine Daten. Alles, was Sie aufnehmen, bleibt auf Ihrem Gerät.</p>
+  <ul>
+    <li>Keine Werbung, kein Tracking, kein Konto</li>
+    <li>Funktioniert komplett offline</li>
+    <li>Elternbereich mit Rechenaufgabe geschützt</li>
+    <li>Einstellbare Spielzeit mit Pause-Erinnerung</li>
+    <li>Deutsche Übersetzung zuschaltbar</li>
+    <li>Keine Links nach außen im Kinderbereich</li>
+  </ul>
+</div></section>
+
+<section class="faq" id="fragen"><div class="wrap">
+  <h2>Häufige Fragen</h2>
+  <details><summary>Für welches Alter ist FEMIU gedacht?</summary><p>Für Kinder von 2 bis 6 Jahren. Lesen muss Ihr Kind nicht – alles wird vorgesprochen und mit Bildern gezeigt.</p></details>
+  <details><summary>Müssen wir zuhause Albanisch sprechen?</summary><p>Nein. FEMIU funktioniert auch, wenn Albanisch nur bei Oma und Opa gesprochen wird. Die deutsche Übersetzung lässt sich zuschalten.</p></details>
+  <details><summary>Was kostet die App?</summary><p>Zum Start ist FEMIU kostenlos. Später gibt es eine Vollversion mit allen Welten als einmaligen Kauf – ohne Abo.</p></details>
+  <details><summary>Gibt es FEMIU auch für Android?</summary><p>Zuerst erscheint FEMIU für iPhone und iPad. Android folgt.</p></details>
+  <details><summary>Welcher Dialekt wird gesprochen?</summary><p>Die Wörter sind in verständlichem Standard-Albanisch, so wie Kinder sie in der Familie hören. Mit der eigenen Stimme können Sie Ihre Aussprache dazunehmen.</p></details>
+</div></section>
+
+<section class="final"><div class="wrap">
+  <img src="img/logo-e.jpg" alt="FEMIU Logo">
+  <h2>Bald im App Store.</h2>
+  <p class="sub" style="margin:0 auto">Folgen Sie uns und erfahren Sie als Erste, wenn es losgeht.</p>
+  <div class="social"><a href="https://www.instagram.com/femiu.app/">Instagram</a><a href="https://www.tiktok.com/@femiu.app">TikTok</a><a href="mailto:hello@femiu.app">hello@femiu.app</a></div>
+</div></section>
+
+<footer><div class="wrap">
+  <div><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="support.html">Support</a></div>
+  <div>© 2026 FEMIU</div>
+</div></footer>
+
+</body>
+</html>
