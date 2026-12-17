@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<script>document.documentElement.className+=" js"</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FEMIU – Shqip për fëmijë nga 2 deri në 6 vjeç</title>
+<meta name="description" content="FEMIU – aplikacioni me të cilin fëmijët nga 2 deri në 6 vjeç mësojnë shqip duke luajtur. Pa reklama, pa gjurmim, pa internet.">
+<meta name="theme-color" content="#FBF4E9">
+<link rel="canonical" href="https://femiu.app/sq/">
+<link rel="alternate" hreflang="de" href="https://femiu.app/">
+<link rel="alternate" hreflang="sq" href="https://femiu.app/sq/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://femiu.app/sq/">
+<meta property="og:title" content="FEMIU – Shqip për fëmijë">
+<meta property="og:description" content="Që shqipja të mbetet gjallë në shtëpi. Aplikacioni mësimor për fëmijë nga 2 deri në 6 vjeç.">
+<meta property="og:image" content="https://femiu.app/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="preload" as="image" href="../img/kinder.webp">
+<style>
+:root{
+  --ink:#3A2E2A;--ink2:#6A5B52;--paper:#FBF4E9;--cream:#F4E8D6;--sand:#EADBC3;
+  --terra:#D9653B;--terra-d:#B44E2A;--gold:#C49A4A;--gold-l:#E4C98F;
+  --sage:#6E9E5A;--petrol:#3E7C8C;--berry:#B4547A;--mustard:#E7A33E;
+  --serif:"New York","Iowan Old Style","Palatino Linotype",Palatino,Georgia,ui-serif,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:17px/1.65 var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--terra-d)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+h2{font-size:clamp(30px,3.8vw,46px);line-height:1.12;margin-bottom:16px}
+h2 em,h1 em{font-style:italic;color:var(--terra)}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:12.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.eyebrow:before{content:"";width:28px;height:1px;background:var(--gold)}
+.center .eyebrow:after{content:"";width:28px;height:1px;background:var(--gold)}
+.sub{font-size:19px;color:var(--ink2);max-width:36em}
+.center{text-align:center}.center .sub{margin:0 auto}
+section{padding:110px 0}
+
+/* Kopfzeile */
+header.top{position:sticky;top:0;z-index:20;background:rgba(251,244,233,.86);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid rgba(196,154,74,.25)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:40px;height:40px;border-radius:11px}
+.brand img.wmsmall{width:auto;height:32px;border-radius:0}
+nav{display:flex;align-items:center;gap:30px}
+nav a{text-decoration:none;color:var(--ink);font-size:15px;font-weight:500}
+nav a:hover{color:var(--terra)}
+nav .lang{font-size:13px;font-weight:600;letter-spacing:.12em;color:var(--gold)}
+nav .pill{border:1px solid var(--ink);border-radius:999px;padding:7px 18px}
+nav .pill:hover{background:var(--ink);color:var(--paper)}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(900px 500px at 85% 10%,#FFF8EC 0%,rgba(255,248,236,0) 70%),
+  linear-gradient(180deg,var(--paper),var(--cream))}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-top:72px;padding-bottom:96px}
+.wm{display:block;width:min(300px,62vw);height:auto;margin:0 0 26px -8px;overflow:visible}
+h1{font-size:clamp(40px,5.6vw,68px);line-height:1.04;margin:20px 0 22px}
+.lead{font-size:20px;color:var(--ink2);max-width:31em}
+.sq{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:19px;margin-top:14px}
+.cta{display:flex;flex-wrap:wrap;gap:22px;margin-top:36px;align-items:center}
+.store{display:inline-flex;align-items:center;background:var(--ink);color:var(--paper);border-radius:16px;padding:13px 26px;font-weight:600;font-size:17px;box-shadow:0 14px 30px -14px rgba(58,46,42,.7)}
+.store small{display:block;font-weight:400;font-size:11.5px;letter-spacing:.06em;opacity:.75;text-transform:uppercase}
+.btn2{color:var(--ink);font-weight:600;text-decoration:none;padding-bottom:3px;border-bottom:1px solid var(--gold)}
+.btn2:hover{color:var(--terra)}
+
+.stage{position:relative;max-width:500px;margin-left:auto;padding:0 0 40px 40px}
+.arch{position:relative;border-radius:260px 260px 28px 28px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 40px 80px -30px rgba(120,50,30,.55)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.arch-line{position:absolute;inset:-14px -14px 26px 26px;border:1px solid var(--gold);border-radius:274px 274px 36px 36px;pointer-events:none}
+.stage .phone{position:absolute;left:-30px;bottom:0;width:38%}
+.chip{position:absolute;right:-10px;top:58%;background:#fff;border-radius:16px;padding:12px 16px;box-shadow:0 18px 40px -16px rgba(0,0,0,.3);font-size:14px;line-height:1.35}
+.chip b{display:block;font-family:var(--serif);font-size:22px;font-weight:600;color:var(--terra)}
+
+/* Handy-Rahmen */
+.phone{position:relative;border-radius:16%/7.4%;padding:3.2%;background:linear-gradient(145deg,#4a3f3b,#1d1817);box-shadow:0 30px 60px -24px rgba(40,20,10,.6),inset 0 0 0 1px rgba(255,255,255,.08)}
+.phone img{border-radius:13%/6%;width:100%;height:auto;aspect-ratio:540/1170;object-fit:cover;background:#cfe7f5}
+.phone:after{content:"";position:absolute;top:4.6%;left:50%;transform:translateX(-50%);width:28%;height:2.6%;border-radius:999px;background:#151110}
+
+/* Vertrauensleiste */
+.trust{background:var(--ink);color:#EFE4D4}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding-top:26px;padding-bottom:26px}
+.trust div{text-align:center;font-size:14.5px;letter-spacing:.04em;padding:4px 12px;border-left:1px solid rgba(228,201,143,.25)}
+.trust div:first-child{border-left:0}
+.trust b{display:block;font-family:var(--serif);font-weight:600;font-size:19px;color:var(--gold-l);letter-spacing:0}
+
+/* Einblick */
+.peek{background:var(--paper)}
+.phones{display:grid;grid-template-columns:repeat(4,1fr);gap:34px;margin-top:60px;align-items:end}
+.phones figure:nth-child(even){transform:translateY(-34px)}
+.phones figcaption{text-align:center;margin-top:18px;font-size:15px;color:var(--ink2)}
+.phones figcaption b{display:block;font-family:var(--serif);font-size:19px;font-weight:600;color:var(--ink)}
+
+/* Inhalte */
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:56px}
+.card{background:#fff;border-radius:26px;padding:34px 26px 30px;border:1px solid rgba(196,154,74,.22);transition:transform .35s ease,box-shadow .35s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 24px 46px -26px rgba(90,60,30,.45)}
+.card .ic{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;margin-bottom:20px;background:var(--cream)}
+.card .ic img{width:46px;height:46px;object-fit:contain}
+.card h3{font-size:22px;margin-bottom:8px}
+.card p{font-size:15.5px;color:var(--ink2)}
+.f-woerter{border-top:3px solid var(--terra)}.f-lieder{border-top:3px solid var(--mustard)}.f-abc{border-top:3px solid var(--sage)}.f-stimme{border-top:3px solid var(--berry)}
+
+/* Herz */
+.heart{background:var(--ink);color:#EFE4D4;position:relative;overflow:hidden}
+.heart .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:center}
+.heart .frame{position:relative}
+.heart .frame img{border-radius:28px;box-shadow:0 40px 70px -30px rgba(0,0,0,.7)}
+.heart .frame:before{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid var(--gold);border-radius:32px}
+.heart h2{color:#FBF4E9}
+.heart .eyebrow{color:var(--gold-l)}.heart .eyebrow:before{background:var(--gold-l)}
+.heart p{font-size:19px;margin-top:14px;color:#E3D6C3}
+.quote{font-family:var(--serif);font-style:italic;font-size:clamp(26px,2.6vw,32px);color:var(--gold-l);margin-top:34px;padding-top:26px;border-top:1px solid rgba(228,201,143,.3)}
+
+/* Schritte */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:46px;margin-top:60px}
+.step .no{font-family:var(--serif);font-size:58px;line-height:1;color:var(--gold);font-weight:500}
+.step h3{font-size:24px;margin:16px 0 8px;padding-top:16px;border-top:1px solid var(--sand)}
+.step p{color:var(--ink2)}
+
+/* Sicherheit */
+.safe{background:linear-gradient(180deg,var(--cream),var(--paper))}
+.safe .wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:72px;align-items:center}
+.safe ul{list-style:none;display:grid;gap:0;background:#fff;border-radius:26px;padding:10px 30px;border:1px solid rgba(196,154,74,.22);box-shadow:0 30px 60px -40px rgba(90,60,30,.5)}
+.safe li{padding:17px 0 17px 40px;position:relative;font-size:17px;border-top:1px solid #F1E6D6}
+.safe li:first-child{border-top:0}
+.safe li:before{content:"";position:absolute;left:0;top:18px;width:24px;height:24px;border-radius:50%;border:1px solid var(--gold)}
+.safe li:after{content:"";position:absolute;left:9px;top:23px;width:5px;height:10px;border:solid var(--sage);border-width:0 2px 2px 0;transform:rotate(45deg)}
+
+/* Fragen */
+.faq .wrap{max-width:860px}
+.faq details{border-bottom:1px solid var(--sand);padding:22px 0}
+.faq details:first-of-type{border-top:1px solid var(--sand);margin-top:44px}
+.faq summary{font-family:var(--serif);font-size:21px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";font-family:var(--sans);font-weight:300;font-size:28px;color:var(--gold);transition:transform .3s}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq p{margin-top:12px;color:var(--ink2);max-width:40em}
+
+/* Schluss */
+.final{text-align:center;background:radial-gradient(700px 380px at 50% 0%,#FFF8EC,var(--cream))}
+.final .logo{width:112px;margin:0 auto 30px;border-radius:28px;box-shadow:0 24px 44px -20px rgba(120,50,30,.5)}
+.social{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:34px}
+.social a{border-radius:999px;padding:11px 24px;text-decoration:none;color:var(--ink);font-weight:600;border:1px solid var(--ink);font-size:15.5px;transition:background .25s,color .25s}
+.social a:hover{background:var(--ink);color:var(--paper)}
+
+footer{background:var(--ink);color:#CDBFAE;padding:44px 0;font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+footer img{height:26px;width:auto}
+footer a{color:#EFE4D4;margin-left:22px;text-decoration:none}
+footer a:hover{color:var(--gold-l)}
+
+/* sanftes Einblenden */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+
+@media(max-width:1100px){.features{grid-template-columns:1fr 1fr}}
+@media(max-width:960px){
+ section{padding:84px 0}
+ .hero .wrap,.heart .wrap,.safe .wrap{grid-template-columns:1fr;gap:56px}
+ .stage{margin:0 auto;max-width:440px}
+ .features{grid-template-columns:1fr 1fr}
+ .phones{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:22px;padding:10px 28px 30px;margin:44px -28px 0}
+ .phones figure{flex:0 0 58%;scroll-snap-align:center}
+ .phones figure:nth-child(even){transform:none}
+ .steps{grid-template-columns:1fr;gap:34px}
+ .trust .wrap{grid-template-columns:1fr 1fr;gap:18px 0}
+ .trust div:nth-child(3){border-left:0}
+ nav a:not(.pill):not(.lang){display:none}
+}
+@media(max-width:560px){
+ .wrap{padding:0 22px}
+ .features{grid-template-columns:1fr}
+ .stage{padding-left:26px}
+ .stage .phone{left:-12px;width:36%}
+ .chip{right:-4px}
+ .phones figure{flex-basis:70%}
+ .heart .frame:before{inset:12px -10px -12px 10px}
+}
+.phones{scrollbar-width:none}.phones::-webkit-scrollbar{display:none}
+
+/* Schriftzug-Animation */
+.wm-l{transform-box:fill-box;transform-origin:50% 100%;animation:wmdrop .9s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(.15s + var(--i)*.13s)}
+.wm-dots{transform-box:fill-box;transform-origin:50% 50%;animation:wmpop .5s cubic-bezier(.3,1.8,.5,1) both;animation-delay:1.05s}
+@keyframes wmdrop{0%{transform:translateY(-140%);opacity:0}35%{opacity:1}60%{transform:translateY(0) scale(1.12,.86)}78%{transform:translateY(-8%) scale(.96,1.04)}100%{transform:none}}
+@keyframes wmpop{0%{transform:scale(0)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.wm-l,.wm-dots{animation:none}.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="#"><img src="../img/logo-e.jpg" alt=""><img class="wmsmall" src="../img/femiu-logo.svg" alt="FEMIU"></a>
+  <nav><a href="#einblick">Aplikacioni</a><a href="#eltern">Për prindërit</a><a href="#sicher">Siguria</a><a href="#fragen">Pyetje</a><a class="lang" href="../" hreflang="de" lang="de" title="Deutsch">DE</a><a class="pill" href="#start">Së shpejti</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <svg class="wm" role="img" aria-label="FEMIU" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 436 202">
+<g class="wm-l" style="--i:0"><g transform="rotate(-5 63.0 122)" fill="none" stroke="#D9653B" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><path d="M45 83 L45 161"/><path d="M45 83 L86 83"/><path d="M45 122 L78 122"/></g></g>
+<g class="wm-l" style="--i:1"><g transform="rotate(4 138.0 113)" fill="none" stroke="#E7A33E" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><path d="M119 74 L119 152"/><path d="M119 74 L162 74"/><path d="M119 113 L154 113"/><path d="M119 152 L162 152"/></g></g>
+<g class="wm-dots"><circle cx="124" cy="41" r="11" fill="#D9653B"/>
+<circle cx="154" cy="41" r="11" fill="#D9653B"/></g>
+<g class="wm-l" style="--i:2"><g transform="rotate(-3 230.0 122)" fill="none" stroke="#6E9E5A" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><path d="M195 161 L195 83 L230 130 L265 83 L265 161"/></g></g>
+<g class="wm-l" style="--i:3"><g transform="rotate(5 303.0 113)" fill="none" stroke="#3E7C8C" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><path d="M303 74 L303 152"/></g></g>
+<g class="wm-l" style="--i:4"><g transform="rotate(-4 366.0 122)" fill="none" stroke="#B4547A" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><path d="M341 83 L341 125 A25 25 0 0 0 391 125 L391 83"/></g></g>
+</svg>
+    <span class="eyebrow">Shqip për fëmijë · 2–6 vjeç</span>
+    <h1>Që <em>shqipja</em> të mbetet gjallë në shtëpi.</h1>
+    <p class="lead">FEMIU është aplikacioni me të cilin fëmijët nga 2 deri në 6 vjeç zbulojnë shqipen duke luajtur – me fjalë, këngë, përralla dhe me zërin e mamit, babit ose gjyshes.</p>
+    <p class="sq" lang="de">Spielerisch Albanisch lernen – die Sprache des Herzens.</p>
+    <div class="cta">
+      <span class="store"><span><small>Së shpejti për</small>iPhone &amp; iPad</span></span>
+      <a class="btn2" href="#einblick">Shikoni brenda</a>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="arch-line"></div>
+    <div class="arch"><img src="../img/kinder.webp" alt="Tre fëmijë të qeshur me veshje shqiptare" width="900" height="900"></div>
+    <div class="phone"><img src="../img/app-bauernhof.webp" alt="Lojë në fermë brenda aplikacionit" width="540" height="1170"></div>
+    <div class="chip"><b>36</b>shkronja<br>në 6 botë</div>
+  </div>
+</div></div>
+
+<div class="trust"><div class="wrap">
+  <div><b>Pa reklama</b>dhe pa gjurmim</div>
+  <div><b>Pa internet</b>përdoret kudo</div>
+  <div><b>Pa abonim</b>blihet një herë</div>
+  <div><b>Zëri juaj</b>mbetet në pajisje</div>
+</div></div>
+
+<section class="peek" id="einblick"><div class="wrap center">
+  <span class="eyebrow">Një vështrim brenda</span>
+  <h2>Një botë e vogël <em>në shqip.</em></h2>
+  <p class="sub">E punuar me dashuri, e qetë dhe pa shpërqendrime – që fëmija juaj të përqendrohet plotësisht te dëgjimi, prekja dhe përsëritja.</p>
+  <div class="phones">
+    <figure class="rv"><div class="phone"><img src="../img/app-welten.webp" alt="Harta e botëve me detin" width="540" height="1170" loading="lazy"></div><figcaption><b>Gjashtë botë</b>Ferma, deti, kuzhina, malet …</figcaption></figure>
+    <figure class="rv"><div class="phone"><img src="../img/app-ferma.webp" alt="Pamja e botës Ferma" width="540" height="1170" loading="lazy"></div><figcaption><b>Luaj &amp; zbulo</b>Ushqe kafshët, gjej sendet</figcaption></figure>
+    <figure class="rv"><div class="phone"><img src="../img/app-abetare.webp" alt="Alfabeti shqip në aplikacion" width="540" height="1170" loading="lazy"></div><figcaption><b>Abetarja</b>Të 36 shkronjat</figcaption></figure>
+    <figure class="rv"><div class="phone"><img src="../img/app-geschichten.webp" alt="Lista e përrallave" width="540" height="1170" loading="lazy"></div><figcaption><b>Përrallat</b>Tregime të shkurtra</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="app" style="padding-top:20px"><div class="wrap">
+  <span class="eyebrow">Çfarë përmban</span>
+  <h2>Lojë, jo detyrë.</h2>
+  <p class="sub">Pak minuta në ditë mjaftojnë për të mos e lënë. Fëmija prek, dëgjon, përsërit – dhe pa e kuptuar mëson gjuhën e familjes.</p>
+  <div class="features">
+    <div class="card f-woerter rv"><div class="ic"><img src="../img/ic-woerter.webp" alt=""></div><h3>Fjalë &amp; figura</h3><p>Ushqe kafshët, kërko sende, numëro dhe vish – çdo fjalë shqiptohet qartë.</p></div>
+    <div class="card f-lieder rv"><div class="ic"><img src="../img/ic-geschichten.webp" alt=""></div><h3>Këngë &amp; përralla</h3><p>Filma të shkurtër dhe këngë me zanën Zana të bëjnë të duash edhe më shumë.</p></div>
+    <div class="card f-abc rv"><div class="ic"><img src="../img/ic-abetare.webp" alt=""></div><h3>Abetarja</h3><p>Të 36 shkronjat e alfabetit shqip – i dëgjon dhe i shkruan me gisht.</p></div>
+    <div class="card f-stimme rv"><div class="ic"><img src="../img/ic-stimme.webp" alt=""></div><h3>Zëri juaj</h3><p>Prindërit i regjistrojnë vetë fjalët – kështu fëmija dëgjon mamin, babin ose gjyshen.</p></div>
+  </div>
+</div></section>
+
+<section class="heart" id="eltern"><div class="wrap">
+  <div class="frame rv"><img src="../img/buch.webp" alt="Fëmijë të ulur mbi një libër të hapur me qëndisje të kuqe" loading="lazy"></div>
+  <div>
+    <span class="eyebrow">Për prindërit</span>
+    <h2>Për familjet ku shqipja është gjuha e zemrës.</h2>
+    <p>Fëmijët tanë rriten në Gjermani, Austri dhe Zvicër. Në kopsht flasin gjermanisht – dhe shqipja shpesh zbehet. FEMIU ndihmon që ajo të mbetet: si lojë që fëmijët e luajnë me dëshirë.</p>
+    <p>Kur fëmija juaj thotë për herë të parë në telefon „Të dua, gjyshe!“, e dini pse ia vlente.</p>
+    <p class="quote">Shqipja – gjuha e zemrës.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="eyebrow">Kaq e thjeshtë</span>
+  <h2>Filloni në <em>tre hapa.</em></h2>
+  <div class="steps">
+    <div class="step rv"><div class="no">01</div><h3>Shkarkoni aplikacionin</h3><p>Merreni FEMIU nga App Store – në fillim falas.</p></div>
+    <div class="step rv"><div class="no">02</div><h3>Zgjidhni një botë</h3><p>Ferma, deti, kuzhina, malet, pylli apo sheshi i fshatit – fëmija zgjedh atë që i pëlqen.</p></div>
+    <div class="step rv"><div class="no">03</div><h3>Flisni bashkë</h3><p>Dëgjoni fjalë, përsëritini, mblidhni ngjitëse. Më bukur është bashkë me ju.</p></div>
+  </div>
+</div></section>
+
+<section class="safe" id="sicher"><div class="wrap">
+  <div>
+    <span class="eyebrow">Siguria</span>
+    <h2>I sigurt për fëmijët. <em>Pa kompromis.</em></h2>
+    <p class="sub">FEMIU nuk mbledh asnjë të dhënë. Gjithçka që regjistroni mbetet në pajisjen tuaj.</p>
+  </div>
+  <ul class="rv">
+    <li>Pa reklama, pa gjurmim, pa llogari</li>
+    <li>Funksionon plotësisht pa internet</li>
+    <li>Zona e prindërve e mbrojtur me një ushtrim llogaritjeje</li>
+    <li>Kohë loje e rregullueshme me kujtesë për pushim</li>
+    <li>Përkthimi në gjermanisht mund të aktivizohet</li>
+    <li>Asnjë lidhje jashtë në zonën e fëmijëve</li>
+  </ul>
+</div></section>
+
+<section class="faq" id="fragen"><div class="wrap">
+  <span class="eyebrow">Pyetje</span>
+  <h2>Pyetje të shpeshta</h2>
+  <details><summary>Për çfarë moshe është FEMIU?</summary><p>Për fëmijë nga 2 deri në 6 vjeç. Fëmija nuk ka nevojë të dijë të lexojë – gjithçka thuhet me zë dhe tregohet me figura.</p></details>
+  <details><summary>A duhet të flasim shqip në shtëpi?</summary><p>Jo. FEMIU funksionon edhe kur shqip flitet vetëm te gjyshi dhe gjyshja. Përkthimi në gjermanisht mund të aktivizohet.</p></details>
+  <details><summary>Sa kushton aplikacioni?</summary><p>Në fillim FEMIU është falas. Më vonë do të ketë një version të plotë me të gjitha botët, me një blerje të vetme – pa abonim.</p></details>
+  <details><summary>A ka FEMIU edhe për Android?</summary><p>Fillimisht FEMIU del për iPhone dhe iPad. Android vjen më vonë.</p></details>
+  <details><summary>Cili dialekt flitet?</summary><p>Fjalët janë në shqip standard të kuptueshëm, ashtu siç i dëgjojnë fëmijët në familje. Me zërin tuaj mund të shtoni edhe shqiptimin tuaj.</p></details>
+</div></section>
+
+<section class="final" id="start"><div class="wrap center">
+  <img class="logo" src="../img/logo-e.jpg" alt="Logoja e FEMIU">
+  <span class="eyebrow">Së shpejti në App Store</span>
+  <h2>Bëhuni pjesë <em>që në fillim.</em></h2>
+  <p class="sub">Na ndiqni dhe mësoni të parët kur fillojmë.</p>
+  <div class="social"><a href="https://www.instagram.com/femiu.app/">Instagram</a><a href="https://www.tiktok.com/@femiu.app">TikTok</a><a href="mailto:hello@femiu.app">hello@femiu.app</a></div>
+</div></section>
+
+<footer><div class="wrap">
+  <img src="../img/femiu-logo.svg" alt="FEMIU">
+  <div>© 2026 FEMIU<a href="../impressum.html" hreflang="de">Impressum</a><a href="../datenschutz.html" hreflang="de">Privatësia</a><a href="../support.html" hreflang="de">Ndihma</a></div>
+</div></footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(e,i){e.style.transitionDelay=(i%4*90)+'ms';io.observe(e)});
+  setTimeout(function(){els.forEach(function(e){var r=e.getBoundingClientRect();if(r.top<innerHeight)e.classList.add('in')})},1200);
+})();
+</script>
+</body>
+</html>
