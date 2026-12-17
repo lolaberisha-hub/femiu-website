@@ -8,6 +8,8 @@
 <meta name="description" content="FEMIU – Shqip për fëmijë. Die App, mit der Kinder von 2 bis 6 Jahren spielerisch Albanisch lernen. Ohne Werbung, ohne Tracking, offline.">
 <meta name="theme-color" content="#FBF4E9">
 <link rel="canonical" href="https://femiu.app/">
+<link rel="alternate" hreflang="de" href="https://femiu.app/">
+<link rel="alternate" hreflang="sq" href="https://femiu.app/sq/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://femiu.app/">
 <meta property="og:title" content="FEMIU – Shqip për fëmijë">
@@ -52,6 +54,7 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;h
 nav{display:flex;align-items:center;gap:30px}
 nav a{text-decoration:none;color:var(--ink);font-size:15px;font-weight:500}
 nav a:hover{color:var(--terra)}
+nav .lang{font-size:13px;font-weight:600;letter-spacing:.12em;color:var(--gold)}
 nav .pill{border:1px solid var(--ink);border-radius:999px;padding:7px 18px}
 nav .pill:hover{background:var(--ink);color:var(--paper)}
 
@@ -172,7 +175,7 @@ footer a:hover{color:var(--gold-l)}
  .steps{grid-template-columns:1fr;gap:34px}
  .trust .wrap{grid-template-columns:1fr 1fr;gap:18px 0}
  .trust div:nth-child(3){border-left:0}
- nav a:not(.pill){display:none}
+ nav a:not(.pill):not(.lang){display:none}
 }
 @media(max-width:560px){
  .wrap{padding:0 22px}
@@ -197,7 +200,7 @@ footer a:hover{color:var(--gold-l)}
 
 <header class="top"><div class="wrap">
   <a class="brand" href="#"><img src="img/logo-e.jpg" alt=""><img class="wmsmall" src="img/femiu-logo.svg" alt="FEMIU"></a>
-  <nav><a href="#einblick">Die App</a><a href="#eltern">Für Eltern</a><a href="#sicher">Sicherheit</a><a href="#fragen">Fragen</a><a class="pill" href="#start">Bald verfügbar</a></nav>
+  <nav><a href="#einblick">Die App</a><a href="#eltern">Für Eltern</a><a href="#sicher">Sicherheit</a><a href="#fragen">Fragen</a><a class="lang" href="sq/" hreflang="sq" lang="sq" title="Shqip">SQ</a><a class="pill" href="#start">Bald verfügbar</a></nav>
 </div></header>
 
 <div class="hero"><div class="wrap">
