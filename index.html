@@ -1,101 +1,203 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<script>document.documentElement.className+=" js"</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FEMIU – Albanisch für Kinder von 2 bis 6</title>
 <meta name="description" content="FEMIU – Shqip për fëmijë. Die App, mit der Kinder von 2 bis 6 Jahren spielerisch Albanisch lernen. Ohne Werbung, ohne Tracking, offline.">
+<meta name="theme-color" content="#FBF4E9">
+<link rel="canonical" href="https://femiu.app/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://femiu.app/">
 <meta property="og:title" content="FEMIU – Shqip për fëmijë">
 <meta property="og:description" content="Damit Albanisch zuhause weiterlebt. Die Lern-App für Kinder von 2 bis 6 Jahren.">
-<meta property="og:image" content="https://femiu.app/img/kinder.jpg">
+<meta property="og:image" content="https://femiu.app/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" as="image" href="img/kinder.webp">
 <style>
-:root{--red:#b8302f;--red-d:#8f2222;--cream:#f6ead8;--paper:#fbf4e9;--ink:#2d2a3e;--gold:#e6a93a;--green:#6f9a4a}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font:17px/1.6 ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
-img{max-width:100%;display:block}
-a{color:var(--red)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
-header.top{position:sticky;top:0;z-index:10;background:rgba(251,244,233,.92);backdrop-filter:blur(8px);border-bottom:1px solid #ecdcc2}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:22px;letter-spacing:.5px}
-.brand img{width:40px;height:40px;border-radius:10px}
-nav a{margin-left:20px;text-decoration:none;color:var(--ink);font-size:15px}
-nav a:hover{color:var(--red)}
-.hero{background:radial-gradient(ellipse at 70% 30%,#fff6e6 0%,var(--cream) 60%);overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:64px}
-.kicker{display:inline-block;background:#fff;border:2px solid var(--red);color:var(--red);border-radius:999px;padding:4px 14px;font-size:14px;font-weight:700}
-h1{font-size:clamp(34px,5.2vw,56px);line-height:1.08;margin:18px 0 14px;font-weight:800}
-h1 em{font-style:normal;color:var(--red)}
-.lead{font-size:20px;max-width:30em}
-.sq{color:#6b5d4a;font-style:italic;margin-top:6px}
-.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px;align-items:center}
-.store{display:inline-flex;align-items:center;gap:10px;background:#111;color:#fff;border-radius:14px;padding:10px 20px;text-decoration:none;font-weight:700}
-.store small{display:block;font-weight:400;font-size:11px;opacity:.8}
-.store svg{width:26px;height:26px;fill:#fff}
-.store.soon{opacity:.9;cursor:default}
-.btn2{color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--gold)}
-.hero-img{position:relative}
-.hero-img img{border-radius:36px;box-shadow:0 30px 60px -20px rgba(120,40,30,.45);transform:rotate(2deg)}
-.badge-float{position:absolute;left:-18px;bottom:28px;background:#fff;border-radius:18px;padding:10px 14px;box-shadow:0 10px 30px -8px rgba(0,0,0,.25);font-weight:700;font-size:15px}
-.badge-float span{color:var(--red)}
-section{padding:72px 0}
-h2{font-size:clamp(28px,3.6vw,40px);line-height:1.15;margin-bottom:14px}
-.sub{font-size:19px;color:#5a5068;max-width:38em}
-.features{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px}
-.card{background:#fff;border-radius:24px;padding:24px 20px;box-shadow:0 8px 24px -14px rgba(60,40,20,.35);border:1px solid #f0e2cc}
-.card .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;margin-bottom:14px;background:var(--cream)}.card .ic img{width:40px;height:40px;object-fit:contain}
-.card h3{font-size:19px;margin-bottom:6px}
-.card p{font-size:15.5px;color:#5a5068}
-.heart{background:var(--red);color:#fff}
-.heart .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center}
-.heart img{border-radius:30px;box-shadow:0 24px 50px -20px rgba(0,0,0,.5)}
-.heart h2{color:#fff}
-.heart p{font-size:19px;opacity:.95;margin-top:10px}
-.quote{font-size:24px;font-weight:800;margin-top:22px;color:#ffe2a6}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px;counter-reset:s}
-.step{background:var(--cream);border-radius:24px;padding:26px 22px;position:relative}
-.step:before{counter-increment:s;content:counter(s);position:absolute;top:-16px;left:20px;width:38px;height:38px;border-radius:50%;background:var(--gold);color:#fff;font-weight:800;display:grid;place-items:center}
-.step h3{margin:8px 0 6px}
-.safe{background:var(--cream)}
-.safe ul{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:12px 28px;margin-top:24px}
-.safe li{padding-left:34px;position:relative;font-size:17px}
-.safe li:before{content:"";position:absolute;left:0;top:-1px;width:24px;height:24px;border-radius:50%;background:var(--green)}.safe li:after{content:"";position:absolute;left:9px;top:4px;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
-.faq details{background:#fff;border-radius:18px;padding:16px 20px;margin-top:12px;border:1px solid #f0e2cc}
-.faq summary{font-weight:700;cursor:pointer}
-.faq p{margin-top:8px;color:#5a5068}
-.final{text-align:center;background:radial-gradient(ellipse at center,#fff6e6,var(--cream))}
-.final img{width:150px;margin:0 auto 18px;border-radius:30px}
-.social{display:flex;gap:12px;justify-content:center;margin-top:22px}
-.social a{background:#fff;border-radius:999px;padding:8px 16px;text-decoration:none;color:var(--ink);font-weight:700;border:1px solid #ecdcc2}
-footer{background:var(--ink);color:#d8d2e6;padding:30px 0;font-size:14.5px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-footer a{color:#fff;margin-right:16px}
-@media(max-width:860px){
- .hero .wrap,.heart .wrap{grid-template-columns:1fr}
- .features{grid-template-columns:1fr 1fr}
- .steps{grid-template-columns:1fr}
- .safe ul{grid-template-columns:1fr}
- nav a:not(.keep){display:none}
- .hero-img{max-width:440px;margin:0 auto}
+:root{
+  --ink:#3A2E2A;--ink2:#6A5B52;--paper:#FBF4E9;--cream:#F4E8D6;--sand:#EADBC3;
+  --terra:#D9653B;--terra-d:#B44E2A;--gold:#C49A4A;--gold-l:#E4C98F;
+  --sage:#6E9E5A;--petrol:#3E7C8C;--berry:#B4547A;--mustard:#E7A33E;
+  --serif:"New York","Iowan Old Style","Palatino Linotype",Palatino,Georgia,ui-serif,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
 }
-@media(max-width:520px){.features{grid-template-columns:1fr}.badge-float{left:6px}}
-.wm{display:block;width:min(420px,80vw);height:auto;margin:0 0 6px -10px;overflow:visible}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:17px/1.65 var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--terra-d)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+h2{font-size:clamp(30px,3.8vw,46px);line-height:1.12;margin-bottom:16px}
+h2 em,h1 em{font-style:italic;color:var(--terra)}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:12.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.eyebrow:before{content:"";width:28px;height:1px;background:var(--gold)}
+.center .eyebrow:after{content:"";width:28px;height:1px;background:var(--gold)}
+.sub{font-size:19px;color:var(--ink2);max-width:36em}
+.center{text-align:center}.center .sub{margin:0 auto}
+section{padding:110px 0}
+
+/* Kopfzeile */
+header.top{position:sticky;top:0;z-index:20;background:rgba(251,244,233,.86);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid rgba(196,154,74,.25)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:40px;height:40px;border-radius:11px}
+.brand img.wmsmall{width:auto;height:32px;border-radius:0}
+nav{display:flex;align-items:center;gap:30px}
+nav a{text-decoration:none;color:var(--ink);font-size:15px;font-weight:500}
+nav a:hover{color:var(--terra)}
+nav .pill{border:1px solid var(--ink);border-radius:999px;padding:7px 18px}
+nav .pill:hover{background:var(--ink);color:var(--paper)}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(900px 500px at 85% 10%,#FFF8EC 0%,rgba(255,248,236,0) 70%),
+  linear-gradient(180deg,var(--paper),var(--cream))}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-top:72px;padding-bottom:96px}
+.wm{display:block;width:min(300px,62vw);height:auto;margin:0 0 26px -8px;overflow:visible}
+h1{font-size:clamp(40px,5.6vw,68px);line-height:1.04;margin:20px 0 22px}
+.lead{font-size:20px;color:var(--ink2);max-width:31em}
+.sq{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:19px;margin-top:14px}
+.cta{display:flex;flex-wrap:wrap;gap:22px;margin-top:36px;align-items:center}
+.store{display:inline-flex;align-items:center;background:var(--ink);color:var(--paper);border-radius:16px;padding:13px 26px;font-weight:600;font-size:17px;box-shadow:0 14px 30px -14px rgba(58,46,42,.7)}
+.store small{display:block;font-weight:400;font-size:11.5px;letter-spacing:.06em;opacity:.75;text-transform:uppercase}
+.btn2{color:var(--ink);font-weight:600;text-decoration:none;padding-bottom:3px;border-bottom:1px solid var(--gold)}
+.btn2:hover{color:var(--terra)}
+
+.stage{position:relative;max-width:500px;margin-left:auto;padding:0 0 40px 40px}
+.arch{position:relative;border-radius:260px 260px 28px 28px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 40px 80px -30px rgba(120,50,30,.55)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.arch-line{position:absolute;inset:-14px -14px 26px 26px;border:1px solid var(--gold);border-radius:274px 274px 36px 36px;pointer-events:none}
+.stage .phone{position:absolute;left:-30px;bottom:0;width:38%}
+.chip{position:absolute;right:-10px;top:58%;background:#fff;border-radius:16px;padding:12px 16px;box-shadow:0 18px 40px -16px rgba(0,0,0,.3);font-size:14px;line-height:1.35}
+.chip b{display:block;font-family:var(--serif);font-size:22px;font-weight:600;color:var(--terra)}
+
+/* Handy-Rahmen */
+.phone{position:relative;border-radius:16%/7.4%;padding:3.2%;background:linear-gradient(145deg,#4a3f3b,#1d1817);box-shadow:0 30px 60px -24px rgba(40,20,10,.6),inset 0 0 0 1px rgba(255,255,255,.08)}
+.phone img{border-radius:13%/6%;width:100%;height:auto;aspect-ratio:540/1170;object-fit:cover;background:#cfe7f5}
+.phone:after{content:"";position:absolute;top:4.6%;left:50%;transform:translateX(-50%);width:28%;height:2.6%;border-radius:999px;background:#151110}
+
+/* Vertrauensleiste */
+.trust{background:var(--ink);color:#EFE4D4}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding-top:26px;padding-bottom:26px}
+.trust div{text-align:center;font-size:14.5px;letter-spacing:.04em;padding:4px 12px;border-left:1px solid rgba(228,201,143,.25)}
+.trust div:first-child{border-left:0}
+.trust b{display:block;font-family:var(--serif);font-weight:600;font-size:19px;color:var(--gold-l);letter-spacing:0}
+
+/* Einblick */
+.peek{background:var(--paper)}
+.phones{display:grid;grid-template-columns:repeat(4,1fr);gap:34px;margin-top:60px;align-items:end}
+.phones figure:nth-child(even){transform:translateY(-34px)}
+.phones figcaption{text-align:center;margin-top:18px;font-size:15px;color:var(--ink2)}
+.phones figcaption b{display:block;font-family:var(--serif);font-size:19px;font-weight:600;color:var(--ink)}
+
+/* Inhalte */
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:56px}
+.card{background:#fff;border-radius:26px;padding:34px 26px 30px;border:1px solid rgba(196,154,74,.22);transition:transform .35s ease,box-shadow .35s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 24px 46px -26px rgba(90,60,30,.45)}
+.card .ic{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;margin-bottom:20px;background:var(--cream)}
+.card .ic img{width:46px;height:46px;object-fit:contain}
+.card h3{font-size:22px;margin-bottom:8px}
+.card p{font-size:15.5px;color:var(--ink2)}
+.f-woerter{border-top:3px solid var(--terra)}.f-lieder{border-top:3px solid var(--mustard)}.f-abc{border-top:3px solid var(--sage)}.f-stimme{border-top:3px solid var(--berry)}
+
+/* Herz */
+.heart{background:var(--ink);color:#EFE4D4;position:relative;overflow:hidden}
+.heart .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:center}
+.heart .frame{position:relative}
+.heart .frame img{border-radius:28px;box-shadow:0 40px 70px -30px rgba(0,0,0,.7)}
+.heart .frame:before{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid var(--gold);border-radius:32px}
+.heart h2{color:#FBF4E9}
+.heart .eyebrow{color:var(--gold-l)}.heart .eyebrow:before{background:var(--gold-l)}
+.heart p{font-size:19px;margin-top:14px;color:#E3D6C3}
+.quote{font-family:var(--serif);font-style:italic;font-size:clamp(26px,2.6vw,32px);color:var(--gold-l);margin-top:34px;padding-top:26px;border-top:1px solid rgba(228,201,143,.3)}
+
+/* Schritte */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:46px;margin-top:60px}
+.step .no{font-family:var(--serif);font-size:58px;line-height:1;color:var(--gold);font-weight:500}
+.step h3{font-size:24px;margin:16px 0 8px;padding-top:16px;border-top:1px solid var(--sand)}
+.step p{color:var(--ink2)}
+
+/* Sicherheit */
+.safe{background:linear-gradient(180deg,var(--cream),var(--paper))}
+.safe .wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:72px;align-items:center}
+.safe ul{list-style:none;display:grid;gap:0;background:#fff;border-radius:26px;padding:10px 30px;border:1px solid rgba(196,154,74,.22);box-shadow:0 30px 60px -40px rgba(90,60,30,.5)}
+.safe li{padding:17px 0 17px 40px;position:relative;font-size:17px;border-top:1px solid #F1E6D6}
+.safe li:first-child{border-top:0}
+.safe li:before{content:"";position:absolute;left:0;top:18px;width:24px;height:24px;border-radius:50%;border:1px solid var(--gold)}
+.safe li:after{content:"";position:absolute;left:9px;top:23px;width:5px;height:10px;border:solid var(--sage);border-width:0 2px 2px 0;transform:rotate(45deg)}
+
+/* Fragen */
+.faq .wrap{max-width:860px}
+.faq details{border-bottom:1px solid var(--sand);padding:22px 0}
+.faq details:first-of-type{border-top:1px solid var(--sand);margin-top:44px}
+.faq summary{font-family:var(--serif);font-size:21px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";font-family:var(--sans);font-weight:300;font-size:28px;color:var(--gold);transition:transform .3s}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq p{margin-top:12px;color:var(--ink2);max-width:40em}
+
+/* Schluss */
+.final{text-align:center;background:radial-gradient(700px 380px at 50% 0%,#FFF8EC,var(--cream))}
+.final .logo{width:112px;margin:0 auto 30px;border-radius:28px;box-shadow:0 24px 44px -20px rgba(120,50,30,.5)}
+.social{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:34px}
+.social a{border-radius:999px;padding:11px 24px;text-decoration:none;color:var(--ink);font-weight:600;border:1px solid var(--ink);font-size:15.5px;transition:background .25s,color .25s}
+.social a:hover{background:var(--ink);color:var(--paper)}
+
+footer{background:var(--ink);color:#CDBFAE;padding:44px 0;font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+footer img{height:26px;width:auto}
+footer a{color:#EFE4D4;margin-left:22px;text-decoration:none}
+footer a:hover{color:var(--gold-l)}
+
+/* sanftes Einblenden */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+
+@media(max-width:1100px){.features{grid-template-columns:1fr 1fr}}
+@media(max-width:960px){
+ section{padding:84px 0}
+ .hero .wrap,.heart .wrap,.safe .wrap{grid-template-columns:1fr;gap:56px}
+ .stage{margin:0 auto;max-width:440px}
+ .features{grid-template-columns:1fr 1fr}
+ .phones{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:22px;padding:10px 28px 30px;margin:44px -28px 0}
+ .phones figure{flex:0 0 58%;scroll-snap-align:center}
+ .phones figure:nth-child(even){transform:none}
+ .steps{grid-template-columns:1fr;gap:34px}
+ .trust .wrap{grid-template-columns:1fr 1fr;gap:18px 0}
+ .trust div:nth-child(3){border-left:0}
+ nav a:not(.pill){display:none}
+}
+@media(max-width:560px){
+ .wrap{padding:0 22px}
+ .features{grid-template-columns:1fr}
+ .stage{padding-left:26px}
+ .stage .phone{left:-12px;width:36%}
+ .chip{right:-4px}
+ .phones figure{flex-basis:70%}
+ .heart .frame:before{inset:12px -10px -12px 10px}
+}
+.phones{scrollbar-width:none}.phones::-webkit-scrollbar{display:none}
+
+/* Schriftzug-Animation */
 .wm-l{transform-box:fill-box;transform-origin:50% 100%;animation:wmdrop .9s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(.15s + var(--i)*.13s)}
 .wm-dots{transform-box:fill-box;transform-origin:50% 50%;animation:wmpop .5s cubic-bezier(.3,1.8,.5,1) both;animation-delay:1.05s}
 @keyframes wmdrop{0%{transform:translateY(-140%);opacity:0}35%{opacity:1}60%{transform:translateY(0) scale(1.12,.86)}78%{transform:translateY(-8%) scale(.96,1.04)}100%{transform:none}}
 @keyframes wmpop{0%{transform:scale(0)}100%{transform:scale(1)}}
-.brand img.wmsmall{width:auto;height:34px;border-radius:0}
-@media(prefers-reduced-motion:reduce){.wm-l,.wm-dots{animation:none}}
+@media(prefers-reduced-motion:reduce){.wm-l,.wm-dots{animation:none}.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <header class="top"><div class="wrap">
   <a class="brand" href="#"><img src="img/logo-e.jpg" alt=""><img class="wmsmall" src="img/femiu-logo.svg" alt="FEMIU"></a>
-  <nav><a href="#app">Die App</a><a href="#eltern">Für Eltern</a><a href="#sicher">Sicherheit</a><a class="keep" href="#fragen">Fragen</a></nav>
+  <nav><a href="#einblick">Die App</a><a href="#eltern">Für Eltern</a><a href="#sicher">Sicherheit</a><a href="#fragen">Fragen</a><a class="pill" href="#start">Bald verfügbar</a></nav>
 </div></header>
 
 <div class="hero"><div class="wrap">
@@ -109,35 +211,58 @@ footer a{color:#fff;margin-right:16px}
 <g class="wm-l" style="--i:3"><g transform="rotate(5 303.0 113)" fill="none" stroke="#3E7C8C" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><path d="M303 74 L303 152"/></g></g>
 <g class="wm-l" style="--i:4"><g transform="rotate(-4 366.0 122)" fill="none" stroke="#B4547A" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><path d="M341 83 L341 125 A25 25 0 0 0 391 125 L391 83"/></g></g>
 </svg>
-    <span class="kicker">Shqip për fëmijë · 2–6 vjeç</span>
+    <span class="eyebrow">Shqip për fëmijë · 2–6 vjeç</span>
     <h1>Damit <em>Albanisch</em> zuhause weiterlebt.</h1>
     <p class="lead">FEMIU ist die Lern-App, mit der Kinder von 2 bis 6 Jahren spielerisch Albanisch entdecken – mit Wörtern, Liedern, Geschichten und der Stimme von Mama, Papa oder Oma.</p>
     <p class="sq">Mësojmë shqip duke luajtur – gjuha e zemrës.</p>
     <div class="cta">
-      <span class="store soon"><span><small>Bald erhältlich für</small>iPhone &amp; iPad</span></span>
-      <a class="btn2" href="#app">Was steckt drin?</a>
+      <span class="store"><span><small>Bald erhältlich für</small>iPhone &amp; iPad</span></span>
+      <a class="btn2" href="#einblick">Einen Blick hineinwerfen</a>
     </div>
   </div>
-  <div class="hero-img">
-    <img src="img/kinder.jpg" alt="Drei lachende Kinder in albanischer Kleidung">
-    <div class="badge-float">36 Buchstaben · <span>6 Welten</span></div>
+  <div class="stage">
+    <div class="arch-line"></div>
+    <div class="arch"><img src="img/kinder.webp" alt="Drei lachende Kinder in albanischer Kleidung" width="900" height="900"></div>
+    <div class="phone"><img src="img/app-bauernhof.webp" alt="Spielszene auf dem Bauernhof in der App" width="540" height="1170"></div>
+    <div class="chip"><b>36</b>Buchstaben<br>in 6 Welten</div>
   </div>
 </div></div>
 
-<section id="app"><div class="wrap">
+<div class="trust"><div class="wrap">
+  <div><b>Ohne Werbung</b>und ohne Tracking</div>
+  <div><b>Offline</b>überall nutzbar</div>
+  <div><b>Ohne Abo</b>einmal kaufen</div>
+  <div><b>Eure Stimme</b>bleibt auf dem Gerät</div>
+</div></div>
+
+<section class="peek" id="einblick"><div class="wrap center">
+  <span class="eyebrow">Ein Blick in die App</span>
+  <h2>Eine kleine Welt <em>auf Albanisch.</em></h2>
+  <p class="sub">Liebevoll gestaltet, ruhig im Aufbau und ohne Ablenkung – damit Ihr Kind sich ganz aufs Hören, Tippen und Nachsprechen konzentrieren kann.</p>
+  <div class="phones">
+    <figure class="rv"><div class="phone"><img src="img/app-welten.webp" alt="Weltkarte mit dem Meer" width="540" height="1170" loading="lazy"></div><figcaption><b>Sechs Welten</b>Bauernhof, Meer, Küche, Berge …</figcaption></figure>
+    <figure class="rv"><div class="phone"><img src="img/app-ferma.webp" alt="Übersicht der Welt Bauernhof" width="540" height="1170" loading="lazy"></div><figcaption><b>Spielen &amp; entdecken</b>Tiere füttern, Dinge finden</figcaption></figure>
+    <figure class="rv"><div class="phone"><img src="img/app-abetare.webp" alt="Albanisches Alphabet in der App" width="540" height="1170" loading="lazy"></div><figcaption><b>Abetare</b>Alle 36 Buchstaben</figcaption></figure>
+    <figure class="rv"><div class="phone"><img src="img/app-geschichten.webp" alt="Übersicht der Geschichten" width="540" height="1170" loading="lazy"></div><figcaption><b>Përrallat</b>Kleine Geschichten</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="app" style="padding-top:20px"><div class="wrap">
+  <span class="eyebrow">Was steckt drin</span>
   <h2>Spielen statt pauken.</h2>
-  <p class="sub">Fünf Minuten am Tag reichen. Ihr Kind tippt, hört, spricht nach – und lernt dabei ganz nebenbei die Sprache der Familie.</p>
+  <p class="sub">Ein paar Minuten am Tag genügen, um dranzubleiben. Ihr Kind tippt, hört, spricht nach – und lernt dabei ganz nebenbei die Sprache der Familie.</p>
   <div class="features">
-    <div class="card"><div class="ic"><img src="img/ic-woerter.webp" alt=""></div><h3>Wörter &amp; Bilder</h3><p>Tiere füttern, Dinge suchen, zählen und anziehen – jedes Wort klar vorgesprochen.</p></div>
-    <div class="card"><div class="ic"><img src="img/ic-geschichten.webp" alt=""></div><h3>Lieder &amp; Geschichten</h3><p>Kleine Filme und Lieder mit der Fee Zana machen Lust auf mehr.</p></div>
-    <div class="card"><div class="ic"><img src="img/ic-abetare.webp" alt=""></div><h3>Abetare</h3><p>Alle 36 Buchstaben des albanischen Alphabets hören und mit dem Finger nachspuren.</p></div>
-    <div class="card"><div class="ic"><img src="img/ic-stimme.webp" alt=""></div><h3>Eure eigene Stimme</h3><p>Eltern sprechen Wörter selbst ein – dann hört das Kind Mama, Papa oder Oma.</p></div>
+    <div class="card f-woerter rv"><div class="ic"><img src="img/ic-woerter.webp" alt=""></div><h3>Wörter &amp; Bilder</h3><p>Tiere füttern, Dinge suchen, zählen und anziehen – jedes Wort klar vorgesprochen.</p></div>
+    <div class="card f-lieder rv"><div class="ic"><img src="img/ic-geschichten.webp" alt=""></div><h3>Lieder &amp; Geschichten</h3><p>Kleine Filme und Lieder mit der Fee Zana machen Lust auf mehr.</p></div>
+    <div class="card f-abc rv"><div class="ic"><img src="img/ic-abetare.webp" alt=""></div><h3>Abetare</h3><p>Alle 36 Buchstaben des albanischen Alphabets hören und mit dem Finger nachspuren.</p></div>
+    <div class="card f-stimme rv"><div class="ic"><img src="img/ic-stimme.webp" alt=""></div><h3>Eure eigene Stimme</h3><p>Eltern sprechen Wörter selbst ein – dann hört das Kind Mama, Papa oder Oma.</p></div>
   </div>
 </div></section>
 
 <section class="heart" id="eltern"><div class="wrap">
-  <img src="img/buch.jpg" alt="Kinder sitzen auf einem offenen, rot bestickten Buch">
+  <div class="frame rv"><img src="img/buch.webp" alt="Kinder sitzen auf einem offenen, rot bestickten Buch" loading="lazy"></div>
   <div>
+    <span class="eyebrow">Für Eltern</span>
     <h2>Für Familien, in denen Albanisch die Sprache des Herzens ist.</h2>
     <p>Unsere Kinder wachsen in Deutschland, Österreich und der Schweiz auf. Im Kindergarten sprechen sie Deutsch – und Albanisch wird oft leiser. FEMIU hilft, dass es bleibt: als Spiel, das Kinder freiwillig spielen.</p>
     <p>Wenn Ihr Kind am Telefon zum ersten Mal „Të dua, gjyshe!“ sagt, wissen Sie, wofür es gut war.</p>
@@ -146,18 +271,22 @@ footer a{color:#fff;margin-right:16px}
 </div></section>
 
 <section><div class="wrap">
-  <h2>So einfach geht's</h2>
+  <span class="eyebrow">So einfach geht's</span>
+  <h2>In drei Schritten <em>loslegen.</em></h2>
   <div class="steps">
-    <div class="step"><h3>App laden</h3><p>FEMIU aus dem App Store holen – zum Start kostenlos.</p></div>
-    <div class="step"><h3>Welt wählen</h3><p>Bauernhof, Meer, Küche, Berge, Wald oder Dorfplatz – das Kind sucht sich aus, worauf es Lust hat.</p></div>
-    <div class="step"><h3>Gemeinsam sprechen</h3><p>Wörter hören, nachsprechen, Sticker sammeln. Am schönsten zusammen mit Ihnen.</p></div>
+    <div class="step rv"><div class="no">01</div><h3>App laden</h3><p>FEMIU aus dem App Store holen – zum Start kostenlos.</p></div>
+    <div class="step rv"><div class="no">02</div><h3>Welt wählen</h3><p>Bauernhof, Meer, Küche, Berge, Wald oder Dorfplatz – das Kind sucht sich aus, worauf es Lust hat.</p></div>
+    <div class="step rv"><div class="no">03</div><h3>Gemeinsam sprechen</h3><p>Wörter hören, nachsprechen, Sticker sammeln. Am schönsten zusammen mit Ihnen.</p></div>
   </div>
 </div></section>
 
 <section class="safe" id="sicher"><div class="wrap">
-  <h2>Sicher für Kinder. Ohne Kompromisse.</h2>
-  <p class="sub">FEMIU sammelt keine Daten. Alles, was Sie aufnehmen, bleibt auf Ihrem Gerät.</p>
-  <ul>
+  <div>
+    <span class="eyebrow">Sicherheit</span>
+    <h2>Sicher für Kinder. <em>Ohne Kompromisse.</em></h2>
+    <p class="sub">FEMIU sammelt keine Daten. Alles, was Sie aufnehmen, bleibt auf Ihrem Gerät.</p>
+  </div>
+  <ul class="rv">
     <li>Keine Werbung, kein Tracking, kein Konto</li>
     <li>Funktioniert komplett offline</li>
     <li>Elternbereich mit Rechenaufgabe geschützt</li>
@@ -168,6 +297,7 @@ footer a{color:#fff;margin-right:16px}
 </div></section>
 
 <section class="faq" id="fragen"><div class="wrap">
+  <span class="eyebrow">Fragen</span>
   <h2>Häufige Fragen</h2>
   <details><summary>Für welches Alter ist FEMIU gedacht?</summary><p>Für Kinder von 2 bis 6 Jahren. Lesen muss Ihr Kind nicht – alles wird vorgesprochen und mit Bildern gezeigt.</p></details>
   <details><summary>Müssen wir zuhause Albanisch sprechen?</summary><p>Nein. FEMIU funktioniert auch, wenn Albanisch nur bei Oma und Opa gesprochen wird. Die deutsche Übersetzung lässt sich zuschalten.</p></details>
@@ -176,17 +306,27 @@ footer a{color:#fff;margin-right:16px}
   <details><summary>Welcher Dialekt wird gesprochen?</summary><p>Die Wörter sind in verständlichem Standard-Albanisch, so wie Kinder sie in der Familie hören. Mit der eigenen Stimme können Sie Ihre Aussprache dazunehmen.</p></details>
 </div></section>
 
-<section class="final"><div class="wrap">
-  <img src="img/logo-e.jpg" alt="FEMIU Logo">
-  <h2>Bald im App Store.</h2>
-  <p class="sub" style="margin:0 auto">Folgen Sie uns und erfahren Sie als Erste, wenn es losgeht.</p>
+<section class="final" id="start"><div class="wrap center">
+  <img class="logo" src="img/logo-e.jpg" alt="FEMIU Logo">
+  <span class="eyebrow">Bald im App Store</span>
+  <h2>Seien Sie von <em>Anfang an</em> dabei.</h2>
+  <p class="sub">Folgen Sie uns und erfahren Sie als Erste, wenn es losgeht.</p>
   <div class="social"><a href="https://www.instagram.com/femiu.app/">Instagram</a><a href="https://www.tiktok.com/@femiu.app">TikTok</a><a href="mailto:hello@femiu.app">hello@femiu.app</a></div>
 </div></section>
 
 <footer><div class="wrap">
-  <div><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="support.html">Support</a></div>
-  <div>© 2026 FEMIU</div>
+  <img src="img/femiu-logo.svg" alt="FEMIU">
+  <div>© 2026 FEMIU<a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="support.html">Support</a></div>
 </div></footer>
 
+<script>
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(e,i){e.style.transitionDelay=(i%4*90)+'ms';io.observe(e)});
+  setTimeout(function(){els.forEach(function(e){var r=e.getBoundingClientRect();if(r.top<innerHeight)e.classList.add('in')})},1200);
+})();
+</script>
 </body>
 </html>
